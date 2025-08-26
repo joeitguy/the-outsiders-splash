@@ -1,0 +1,17 @@
+# Dockerfile.backend
+
+FROM python:3.11-slim
+
+# Don't copy .env
+COPY requirements.txt ./
+RUN pip install -r requirements.txt
+
+COPY config.py .
+COPY models.py .
+COPY app.py .
+
+WORKDIR /app
+COPY . /app
+ENV FLASK_APP=app.py
+CMD ["python", "app/routes/flask_route.py", "--host=0.0.0.0"]
+

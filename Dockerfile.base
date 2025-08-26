@@ -1,0 +1,35 @@
+# Dockerfile.base
+FROM python:3.11-slim
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    curl \
+    nodejs \
+    npm \
+    postgresql-client \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Python packages
+RUN pip install flask psycopg2-binary
+
+# Install global Node tools
+RUN npm install -g create-react-app
+
+# Optional: Add aliases, environment variables, etc.
+FROM python:3.11-slim
+
+# Install Node.js, npm, and other tools
+RUN apt-get update && apt-get install -y \
+    curl git ssh wget unzip \
+    && curl -fsSL https://deb.nodesource.com/setup_20.x | bash - \
+    && apt-get install -y nodejs
+
+# Install Python tools
+RUN pip install --upgrade pip setuptools wheel \
+    && pip install flask requests pytest psycopg2-binary
+
+# Optional: install Google Cloud SDK
+# RUN curl https://sdk.cloud.google.com | bash
+
+WORKDIR /workspace
+

@@ -1,0 +1,7 @@
+Flask==2.3.3
+gunicorn==21.2.0
+python-dotenv==1.0.0       # Load .env files for config
+Flask-Cors==3.0.10          # Enable CORS if you have a frontend
+requests==2.31.0           # For making HTTP calls
+pytest==7.4.0              # For testing
+flake8==6.1.0              # Linting
